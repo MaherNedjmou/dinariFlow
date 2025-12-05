@@ -1,11 +1,17 @@
-import Image from "next/image";
+import Hero from "../components/landing/Hero";
+import Features from "../components/landing/Features";
+import Why from "../components/landing/Why";
+import FAQ from "../components/landing/FAQ";
+import Footer from "../components/landing/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-        Hello MASSROUFI!
-      </h1>
-    </div>
+    <section>
+      <Hero />
+      <Why />
+      <Features />
+      <FAQ />
+      <Footer />
+    </section>
   );
 }
