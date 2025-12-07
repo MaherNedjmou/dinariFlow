@@ -1,4 +1,5 @@
 import Hero from "../components/landing/Hero";
+import About from "../components/landing/About";
 import Features from "../components/landing/Features";
 import Why from "../components/landing/Why";
 import FAQ from "../components/landing/FAQ";
@@ -8,8 +9,9 @@ export default function Home() {
   return (
     <section>
       <Hero />
-      <Why />
+      <About />
       <Features />
+      <Why />
       <FAQ />
       <Footer />
     </section>

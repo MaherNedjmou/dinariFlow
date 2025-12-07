@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #6C5CE7;
-  --color-secondary: #A29BFE;
-  --color-accent: #81ECEC;
+  /* Primary brand colors from the logo */
+  --color-primary: #18A7B5;     /* Teal wallet highlight */
+  --color-secondary: #005E7A;   /* Deep teal outline */
 
-  --color-background: #F7F7FF;
-  --color-foreground: #1A1A2E;
+  /* Accent (coin color) */
+  --color-accent: #F4B400;      /* Yellow coins */
 
-  --color-card: #FFFFFF;
+  /* Neutral / Text */
+  --color-foreground: #123A55;  /* Dark navy text */
+  --color-background: #FFFDF9;  /* Soft cream background */
+  --color-card: #FFFFFF;        /* Clean white cards */
 }
-
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #F7F7FF ;
-    --color-foreground: #1A1A2E;
-    --color-card: #111111;
+    --color-background: #FFFDF9;  /* Deep navy */
+    --color-foreground: #123A55;  /* Light text */
+    --color-card: #112730;        /* Dark cards */
   }
 }
-
 
 @theme inline {
   --color-primary: var(--color-primary);
@@ -30,7 +31,6 @@
   --color-foreground: var(--color-foreground);
   --color-card: var(--color-card);
 }
-
 
 body {
   background: var(--color-background);

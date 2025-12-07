@@ -24,8 +24,8 @@ export default function HeroSection() {
           </p>
 
           <div className="flex gap-4 pt-4">
-            <button className="px-8 py-3 rounded-xl bg-primary text-white text-lg hover:opacity-90 transition flex items-center gap-2">
-              Sign Up Now <ArrowRight className="w-5 h-5" />
+            <button className="px-8 py-4 bg-primary text-white font-semibold rounded hover:bg-primary/90 transition flex items-center gap-2 group">
+              Sign Up Now <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
 
             <button className="px-8 py-3 rounded-xl text-lg border-2 border-foreground/10 hover:bg-foreground/5 transition">
