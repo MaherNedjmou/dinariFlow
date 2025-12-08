@@ -33,7 +33,7 @@ const Navbar = () => {
       >
 
         {/* Logo */}
-        <div className="flex items-center gap-2 hover:cursor-pointer hover"
+        <div className="flex items-center gap-2 hover:cursor-pointer"
           onClick={() => window.location.href = "/"}
         >
           <Image src={logo_icon} alt="Logo Icon" width={40} height={60} />
