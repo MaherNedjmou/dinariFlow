@@ -29,7 +29,7 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <section className="w-full relative bg-background">
+    <section className="w-full relative bg-purple-50">
       
       {/* Dark Gradient Section (CENTERED) */}
       <div className="w-[94%] mx-auto relative bg-linear-to-br from-gray-900 via-slate-900 to-gray-900 pt-24 pb-64 overflow-hidden rounded-3xl">

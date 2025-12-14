@@ -1,6 +1,5 @@
 import { Mail, Phone, MapPin, Wallet } from "lucide-react";
 import Image from "next/image";
-import logo from "@/public/logo_name.png";
 import logo_icon from "@/public/logo_icon.png";
 
 export default function Footer() {
@@ -18,7 +17,7 @@ export default function Footer() {
           preserveAspectRatio="none"
         >
           <path 
-            fill="#FFFDF9" 
+            fill="#DCEBFF" 
             fillOpacity="1" 
             d="M0,256L34.3,245.3C68.6,235,137,213,206,213.3C274.3,213,343,235,411,250.7C480,267,549,277,617,240C685.7,203,754,117,823,106.7C891.4,96,960,160,1029,170.7C1097.1,181,1166,139,1234,112C1302.9,85,1371,75,1406,69.3L1440,64L1440,0L1405.7,0C1371.4,0,1303,0,1234,0C1165.7,0,1097,0,1029,0C960,0,891,0,823,0C754.3,0,686,0,617,0C548.6,0,480,0,411,0C342.9,0,274,0,206,0C137.1,0,69,0,34,0L0,0Z"
           ></path>

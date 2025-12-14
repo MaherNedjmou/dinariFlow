@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="w-full background py-24 overflow-hidden">
+    <section className="w-full bg-linear-to-b from-blue-100 to-purple-50 py-24 overflow-hidden">
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
 
         {/* LEFT SIDE — TEXT */}

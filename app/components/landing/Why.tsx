@@ -2,7 +2,7 @@ import { Star, TrendingUp, Award } from "lucide-react";
 
 export default function WhyChooseUs() {
   return (
-    <section className="w-full bg-background py-24 overflow-hidden">
+    <section className="w-full bg-purple-50 py-24 overflow-hidden">
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
 
         {/* LEFT — TEXT CONTENT */}

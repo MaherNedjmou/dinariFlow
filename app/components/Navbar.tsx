@@ -50,18 +50,14 @@ const Navbar = () => {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex gap-4">
-          <button className="px-4 py-2 border rounded-xl border-primary text-primary hover:bg-primary hover:text-white hover:cursor-pointer transition">
-            <Link
-              href="/login"
-              className="flex items-center gap-2"
-            >Sign In</Link>
-          </button>
-          <button className="px-4 py-2 rounded-xl bg-primary text-white hover:bg-primary/90 hover:cursor-pointer transition">
-            <Link
-              href="/signup"
-              className="flex items-center gap-2"
-            >Sign Up</Link>
-          </button>
+          <Link
+            href="/login"
+            className="flex items-center gap-2 px-4 py-2 border rounded-xl border-primary text-primary hover:bg-primary hover:text-white hover:cursor-pointer transition"
+          >Sign In</Link>
+          <Link
+            href="/signup"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white hover:bg-primary/90 hover:cursor-pointer transition"
+          >Sign Up</Link>
         </div>
 
       </nav>

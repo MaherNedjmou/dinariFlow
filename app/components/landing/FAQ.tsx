@@ -40,7 +40,7 @@ const faqs = [
   };
 
   return (
-    <section className="w-full bg-background py-24 overflow-hidden">
+    <section className="w-full bg-linear-to-t from-blue-100 to-purple-50  py-24 overflow-hidden">
       <div className="container mx-auto px-6 max-w-4xl">
 
         {/* HEADER - CENTERED */}
