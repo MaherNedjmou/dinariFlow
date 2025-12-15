@@ -18,9 +18,6 @@ const SalaryHeader = ({
 
   return (
     <div className="relative w-full overflow-hidden bg-blue-100 rounded-3xl p-8 md:p-12 mb-8">
-      {/* Decorative Blobs */}
-      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
-      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-3xl"></div>
 
       <div className="relative z-10">
         {/* Header */}

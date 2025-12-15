@@ -120,12 +120,6 @@ export default function LoginPage() {
 
           <div className="relative z-10 space-y-10">
 
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <Image src={logo_icon} alt="Massroufi Logo" className="w-10 h-10 md:w-12 md:h-12" />
-              <Image src={logo_name} alt="Massroufi" className="w-24 h-6 md:w-32 md:h-8" />
-            </div>
-
             {/* Main Title */}
             <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight drop-shadow-sm">
               Welcome Back

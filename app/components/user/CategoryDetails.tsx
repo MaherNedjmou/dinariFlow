@@ -28,7 +28,7 @@ const CategoryDetails = ({
   const Icon = iconMap[category.name] || MoreHorizontal;
 
   return (
-    <div className="relative z-999 bg-white rounded-3xl shadow-2xl p-8 mt-6 animate-slideUp">
+    <div className="relative bg-blue-100 rounded-3xl shadow-xl p-8 animate-slideUp">
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-4">
@@ -37,7 +37,7 @@ const CategoryDetails = ({
           </div>
           <div>
             <h2 className="text-3xl font-bold text-foreground">{category.name}</h2>
-            <p className="text-foreground/60">Monthly expenses breakdown</p>
+            <p className="text-foreground/60">Expenses breakdown</p>
           </div>
         </div>
         <button
@@ -50,7 +50,7 @@ const CategoryDetails = ({
 
       {/* Total Spent */}
       <div className="bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl p-6 mb-6">
-        <p className="text-foreground/60 text-sm mb-2">Total Spent This Month</p>
+        <p className="text-foreground/60 text-sm mb-2">Total Spent</p>
         <p className="text-4xl font-bold text-foreground">
           {category.spent.toLocaleString()} <span className="text-xl text-foreground/60">DZD</span>
         </p>
@@ -127,56 +127,6 @@ const CategoryDetails = ({
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        @keyframes slideUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        @keyframes scaleIn {
-          from {
-            opacity: 0;
-            transform: scale(0.9);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-        @keyframes growUp {
-          from {
-            height: 0;
-          }
-        }
-        .animate-slideUp {
-          animation: slideUp 0.3s ease-out;
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-          animation-fill-mode: both;
-        }
-        .animate-scaleIn {
-          animation: scaleIn 0.3s ease-out;
-        }
-        .animate-growUp {
-          animation: growUp 0.5s ease-out;
-          animation-fill-mode: both;
-        }
-      `}</style>
     </div>
   );
 };

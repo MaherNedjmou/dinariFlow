@@ -33,7 +33,7 @@ const WalletSection: React.FC<WalletSectionProps> = ({
     setCurrentIndex((i) => (i === categories.length - 1 ? 0 : i + 1));
 
   return (
-    <section className="relative space-y-6">
+    <section className="relative space-y-6 bg-blue-100 p-5 rounded-3xl">
 
       {/* Header + Actions */}
       <div className="flex items-center justify-between">
@@ -131,8 +131,11 @@ const WalletSection: React.FC<WalletSectionProps> = ({
               className="w-full border rounded-xl px-4 py-2"
             />
             
-            <p>Choose a color</p>
-            <input type="color" className="w-full h-12 rounded-xl" />
+            <div className="grid grid-cols-2 w-full">
+              <p className="mt-3 ml-5">Choose a color :</p>
+              <input type="color" className="w-full h-12 rounded-xl" />
+            </div>
+            
 
             <div className="flex justify-end gap-2 pt-2">
               <button

@@ -94,12 +94,6 @@ export default function CategoryCard({
               </p>
             </div>
           </div>
-
-          {isActive && (
-            <span className="text-[10px] px-2 py-1 rounded-full bg-white/20">
-              ACTIVE
-            </span>
-          )}
         </div>
 
         {/* Amount */}

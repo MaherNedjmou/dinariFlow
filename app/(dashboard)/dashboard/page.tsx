@@ -100,9 +100,8 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen isolate bg-linear-to-br from-blue-50 via-white to-purple-50/30">
-      <div className="max-w-7xl mx-auto px-6 py-8 space-y-10">
-
+    <div className="min-h-screen p-6 bg-linear-to-br from-blue-50 via-white to-purple-50/30">
+      
         {/* 1️⃣ Salary Header */}
         <SalaryHeader salary={salary} onEditSalary={() => {}} />
 
@@ -124,7 +123,7 @@ export default function Dashboard() {
           {/* 3️⃣ Category Details Panel */}
           <aside className="relative">
             {selectedCategory ? (
-              <div className="sticky top-6">
+              <div className="top-6">
                 <CategoryDetails
                   category={selectedCategory}
                   onClose={() => setSelectedCategory(null)}
@@ -138,7 +137,6 @@ export default function Dashboard() {
           </aside>
 
         </div>
-      </div>
     </div>
   );
 }
