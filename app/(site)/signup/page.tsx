@@ -3,9 +3,6 @@
 import { Mail, Lock, Eye, EyeOff, Wallet } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import logo_name from '@/public/logo_name.png';
-import logo_icon from '@/public/logo_icon.png';
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);

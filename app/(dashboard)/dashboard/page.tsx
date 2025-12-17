@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import SalaryHeader from "@/app/components/user/SalaryHeader";
 import WalletSection from "@/app/components/user/WalletSection";
 import CategoryDetails from "@/app/components/user/CategoryDetails";
+import StickyNote from "@/app/components/user/StickyNote";
+import logo_icon from "@/public/logo_icon.png";
+import logo_name from "@/public/logo_name.png";
 
 type Expense = {
   description: string;
@@ -101,16 +105,27 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen p-6 bg-linear-to-br from-blue-50 via-white to-purple-50/30">
+        {/* Logo Section */}
+        <div className="w-full flex items-center gap-4 mb-6">
+          <Image src={logo_icon} alt="Logo Icon" width={60} height={40} />
+          <Image src={logo_name} alt="Logo Name" width={150} height={40} />
+        </div>
       
-        {/* 1️⃣ Salary Header */}
-        <SalaryHeader salary={salary} onEditSalary={() => {}} />
+        <div className="flex flex-col lg:flex-row lg:justify-between gap-10 mt-5">
 
-        {/* 2️⃣ Main Dashboard Area */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 items-start">
+          {/* Sticky Note */}
+          <StickyNote />
+
+          {/* Salary Header */}
+          <SalaryHeader salary={salary} onEditSalary={() => {}} />
+
+        </div>
+
+        {/* Main Dashboard Area */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_32%] gap-10 items-start">
 
           {/* Wallet / Categories */}
           <section className="space-y-6">
-
             <WalletSection
               categories={categories}
               selectedCategory={selectedCategory}
@@ -120,7 +135,7 @@ export default function Dashboard() {
             />
           </section>
 
-          {/* 3️⃣ Category Details Panel */}
+          {/* Category Details Panel */}
           <aside className="relative">
             {selectedCategory ? (
               <div className="top-6">
@@ -130,13 +145,13 @@ export default function Dashboard() {
                 />
               </div>
             ) : (
-              <div className="hidden lg:flex h-full items-center justify-center rounded-2xl border border-dashed border-foreground/20 text-foreground/50">
+              <div className="hidden lg:flex h-100 items-center justify-center rounded-2xl border border-dashed border-foreground/50 text-foreground/50">
                 Select a category to view details
               </div>
             )}
           </aside>
-
         </div>
+
     </div>
   );
 }

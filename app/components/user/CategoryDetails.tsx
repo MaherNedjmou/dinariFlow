@@ -28,7 +28,7 @@ const CategoryDetails = ({
   const Icon = iconMap[category.name] || MoreHorizontal;
 
   return (
-    <div className="relative bg-blue-100 rounded-3xl shadow-xl p-8 animate-slideUp">
+    <div className="relative bg-blue-300 rounded-3xl shadow-xl p-8 animate-slideUp">
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-4">
@@ -73,7 +73,7 @@ const CategoryDetails = ({
           {category.expenses.map((expense, idx) => (
             <div
               key={idx}
-              className="flex items-center justify-between p-4 bg-foreground/5 rounded-xl hover:bg-foreground/10 transition animate-fadeIn"
+              className="flex items-center justify-between p-4 bg-foreground/10 rounded-xl hover:bg-foreground/15 transition animate-fadeIn"
               style={{ animationDelay: `${idx * 0.05}s` }}
             >
               <div>

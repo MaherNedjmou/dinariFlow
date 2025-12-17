@@ -1,4 +1,4 @@
-import { Calendar, Edit2, TrendingUp, TrendingDown, AlertCircle } from "lucide-react";
+import { Edit2, TrendingUp, TrendingDown, AlertCircle } from "lucide-react";
 
 interface SalaryHeaderProps {
   salary?: number;
@@ -17,9 +17,9 @@ const SalaryHeader = ({
   const isWarning = percentageSpent > 80 && !isOverBudget;
 
   return (
-    <div className="relative w-full overflow-hidden bg-blue-100 rounded-3xl p-8 md:p-12 mb-8">
+    <div className="relative w-full overflow-hidden bg-blue-300 rounded-3xl p-8 md:p-12 mb-8">
 
-      <div className="relative z-10">
+      <div className="relative">
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
 
@@ -79,7 +79,7 @@ const SalaryHeader = ({
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           {/* Total Expenses */}
-          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4">
+          <div className="bg-linear-to-br from-blue-50 to-purple-50  backdrop-blur-sm rounded-2xl p-4">
             <p className="text-foreground/60 text-xs mb-1">Total Expenses</p>
             <p className="text-2xl font-bold text-foreground">
               {totalExpenses.toLocaleString()} <span className="text-sm text-foreground/60">DZD</span>
@@ -90,7 +90,7 @@ const SalaryHeader = ({
           <div className={`rounded-2xl p-4 ${
             isOverBudget 
               ? 'bg-red-100/80' 
-              : 'bg-white/60 backdrop-blur-sm'
+              : 'bg-linear-to-br from-blue-50 to-purple-50  backdrop-blur-sm'
           }`}>
             <p className="text-foreground/60 text-xs mb-1 flex items-center gap-1">
               {isOverBudget ? (
@@ -114,7 +114,7 @@ const SalaryHeader = ({
         <div className="flex items-center gap-4 text-sm text-foreground/60">
           <button 
             onClick={onEditSalary}
-            className="flex items-center gap-2 text-primary hover:underline transition"
+            className="flex items-center gap-2 text-foreground hover:underline transition"
           >
             <Edit2 className="w-4 h-4" />
             Edit salary
