@@ -1,4 +1,6 @@
 import { Star, TrendingUp, Award } from "lucide-react";
+import Image from "next/image";
+import why_pic from "@/public/why_pic.png";
 
 export default function WhyChooseUs() {
   return (
@@ -19,7 +21,7 @@ export default function WhyChooseUs() {
           </div>
 
           {/* Main Title */}
-          <h2 className="text-5xl font-bold leading-tight text-foreground">
+          <h2 className="text-5xl font-semibold leading-tight text-foreground">
             Your Money, Managed Smarter<br />
             With <span className="text-primary">Zero Effort</span>
           </h2>
@@ -56,7 +58,7 @@ export default function WhyChooseUs() {
                 </h3>
               </div>
               <p className="text-foreground/70 leading-relaxed">
-                Built for clarity and speed — no complexity, just clean financial insight.
+                Built for clarity and speed : no complexity, just clean financial insight.
               </p>
             </div>
 
@@ -71,21 +73,18 @@ export default function WhyChooseUs() {
           <div className="absolute -bottom-16 -left-12 w-30 h-30 bg-primary/20 rounded-full blur-3xl"></div>
 
           {/* Image Wrapper */}
-          <div className="relative z-10 w-full aspect-4/3">
-            <img
-              src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f?w=900"
-              alt="Financial planning"
-              className="w-full h-full object-cover rounded-[40%_60%_60%_40%/50%_50%_50%_50%] shadow-2xl"
+          <div className="relative z-10 w-full">
+
+            {/* Image */}
+            <Image 
+              src={why_pic} 
+              alt="About Massroufi" 
+              className="w-full h-full object-cover" 
             />
 
-            {/* Stats Badge */}
-            <div className="absolute top-4 right-4 w-28 h-28 bg-primary rounded-full flex flex-col items-center justify-center shadow-2xl">
-              <span className="text-3xl font-bold text-white">4.9★</span>
-              <span className="text-xs text-white/90">User Rating</span>
-            </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
   );

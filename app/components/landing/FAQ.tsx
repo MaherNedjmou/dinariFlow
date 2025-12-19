@@ -57,13 +57,13 @@ const faqs = [
           </div>
 
           {/* Main Title */}
-          <h2 className="text-5xl font-bold leading-tight text-foreground">
+          <h2 className="text-5xl font-semibold leading-tight text-foreground">
             Frequently Asked <span className="text-primary">Questions</span>
           </h2>
 
         </div>
 
-        {/* ACCORDION - CENTERED */}
+        {/* ACCORDION */}
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <div

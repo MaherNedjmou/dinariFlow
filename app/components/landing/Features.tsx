@@ -31,7 +31,7 @@ export default function FeaturesSection() {
   return (
     <section className="w-full relative bg-purple-50">
       
-      {/* Dark Gradient Section (CENTERED) */}
+      {/* Dark Gradient Section */}
       <div className="w-[94%] mx-auto relative bg-linear-to-br from-gray-900 via-slate-900 to-gray-900 pt-24 pb-64 overflow-hidden rounded-3xl">
         <div className="px-6 max-w-6xl mx-auto relative z-10">
 
@@ -52,7 +52,7 @@ export default function FeaturesSection() {
               </div>
 
               {/* Title */}
-              <h2 className="text-5xl font-bold text-white leading-tight">
+              <h2 className="text-5xl font-semibold text-white leading-tight">
                 Manage Your Money Smarter<br />
                 With <span className="text-primary">Massroufi</span>
               </h2>

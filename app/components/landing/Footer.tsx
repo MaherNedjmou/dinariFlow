@@ -1,9 +1,27 @@
-import { Mail, Phone, MapPin, Wallet } from "lucide-react";
+"use client";
+
+import { Mail, Phone, MapPin} from "lucide-react";
 import Image from "next/image";
 import logo_icon from "@/public/logo_icon.png";
+import Link from "next/link";
 
 export default function Footer() {
   const date = new Date();
+
+  // Smooth scroll function
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const offset = 50;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
 
   return (
     <footer className="w-full relative">
@@ -47,24 +65,36 @@ export default function Footer() {
               <h3 className="text-lg font-semibold text-white">Quick Links</h3>
               <ul className="space-y-2">
                 <li>
-                  <a href="#about" className="text-gray-300 hover:text-primary transition text-sm">
-                    About Us
-                  </a>
+                  <button 
+                    onClick={() => scrollToSection('hero')}
+                    className="text-gray-300 hover:text-primary transition text-sm cursor-pointer"
+                  >
+                    Home 
+                  </button>
                 </li>
                 <li>
-                  <a href="#features" className="text-gray-300 hover:text-primary transition text-sm">
+                  <button 
+                    onClick={() => scrollToSection('features')}
+                    className="text-gray-300 hover:text-primary transition text-sm cursor-pointer"
+                  >
                     Features
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#why-choose" className="text-gray-300 hover:text-primary transition text-sm">
+                  <button 
+                    onClick={() => scrollToSection('why')}
+                    className="text-gray-300 hover:text-primary transition text-sm cursor-pointer"
+                  >
                     Why Choose Us
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#faq" className="text-gray-300 hover:text-primary transition text-sm">
+                  <button 
+                    onClick={() => scrollToSection('faq')}
+                    className="text-gray-300 hover:text-primary transition text-sm cursor-pointer"
+                  >
                     FAQ
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -91,9 +121,19 @@ export default function Footer() {
           </div>
 
           {/* Divider */}
-          <div className="border-t border-white/10 pt-8">
+          <div className="border-t border-white/10 pt-8 ">
             <p className="text-sm text-gray-400 text-center">
               &copy; {date.getFullYear()} Massroufi. All rights reserved.
+            </p>
+            <p className="text-sm text-gray-400 text-center">
+              Developed by&nbsp;
+              <Link
+                href="https://www.linkedin.com/in/mahernedjmou"
+                target="_blank"
+                className="text-primary hover:underline"
+              >
+                Maher Nedjmou
+              </Link>
             </p>
           </div>
 

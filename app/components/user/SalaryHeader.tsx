@@ -15,9 +15,9 @@ const SalaryHeader = ({
   const percentageSpent = (totalExpenses / salary) * 100;
   const isOverBudget = remaining < 0;
   const isWarning = percentageSpent > 80 && !isOverBudget;
-
+  
   return (
-    <div className="relative w-full overflow-hidden bg-blue-300 rounded-3xl p-8 md:p-12 mb-8">
+    <div className="relative w-full overflow-hidden bg-blue-300 rounded-3xl shadow-xl p-8 md:p-12 mb-8">
 
       <div className="relative">
         {/* Header */}

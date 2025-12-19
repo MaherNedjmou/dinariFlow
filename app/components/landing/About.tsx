@@ -1,4 +1,6 @@
 import { Play, CircleAlert } from "lucide-react";
+import Image from "next/image";
+import about_pic from "@/public/about_pic.png";
 
 export default function About() {
   return (
@@ -8,15 +10,16 @@ export default function About() {
         {/* LEFT — IMAGE WITH SOFT SHAPES */}
         <div className="flex-1 relative">
           {/* Gradient Blobs */}
-          <div className="absolute -top-16 -right-16 w-64 h-64 bg-primary/30 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-16 -left-12 w-56 h-56 bg-secondary/30 rounded-full blur-3xl"></div>
+          <div className="absolute top-20 -right-40 w-64 h-64 bg-primary/30 rounded-full blur-3xl"></div>
 
           {/* Image Wrapper */}
-          <div className="relative z-10 w-full aspect-4/3">
-            <img
-              src="https://images.unsplash.com/photo-1579621970881-01c4582c4e7b?w=800"
-              alt="Tracking expenses on smartphone"
-              className="w-full h-full object-cover rounded-[40%_60%_60%_40%/50%_50%_50%_50%] shadow-2xl"
+          <div className="relative z-10 w-full">
+
+            {/* Image */}
+            <Image 
+              src={about_pic} 
+              alt="About Massroufi" 
+              className="w-full h-full object-cover" 
             />
 
             {/* Play Button */}
@@ -42,14 +45,14 @@ export default function About() {
           </div>
 
           {/* Main Title */}
-          <h2 className="text-5xl font-bold leading-tight text-foreground">
+          <h2 className="text-5xl font-semibold leading-tight text-foreground">
             Take Control of Your Money<br />
             With <span className="text-primary">Massroufi</span>
           </h2>
 
           {/* Description */}
           <p className="text-lg text-foreground/75 max-w-xl leading-relaxed">
-            Massroufi is your personal finance assistant — helping you track expenses,
+            Massroufi is your personal finance assistant, helping you track expenses,
             follow your income, understand your spending patterns, and stay in control.
             Built for simplicity, clarity, and everyday use.
           </p>
@@ -62,34 +65,6 @@ export default function About() {
             <button className="px-8 py-4 text-foreground/60 border-2 hover:text-primary transition">
               EASY TO USE
             </button>
-          </div>
-
-          {/* Content Group */}
-          <div className="flex gap-6 items-start pt-4">
-            
-            {/* Image */}
-            <div className="w-48 h-48 rounded-xl overflow-hidden shadow-lg shrink-0">
-              <img
-                src="https://images.unsplash.com/photo-1554224155-1696413565d3?w=400"
-                alt="Modern finance tracking"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            {/* Text */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold text-foreground">
-                Simple, Smart & Built For Everyone
-              </h3>
-
-              <p className="text-foreground/70 leading-relaxed">
-                No complex calculations or overwhelming dashboards.  
-                Massroufi keeps things clean and intuitive — allowing you to
-                track every dinar, stay aware of your habits, and make better
-                spending decisions with confidence.
-              </p>
-            </div>
-
           </div>
 
         </div>

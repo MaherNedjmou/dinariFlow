@@ -104,7 +104,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen p-6 bg-linear-to-br from-blue-50 via-white to-purple-50/30">
+    <div className="min-h-screen p-6 bg-linear-to-br from-blue-50 to-purple-50">
         {/* Logo Section */}
         <div className="w-full flex items-center gap-4 mb-6">
           <Image src={logo_icon} alt="Logo Icon" width={60} height={40} />

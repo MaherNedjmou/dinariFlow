@@ -33,7 +33,7 @@ const WalletSection: React.FC<WalletSectionProps> = ({
     setCurrentIndex((i) => (i === categories.length - 1 ? 0 : i + 1));
 
   return (
-    <section className="relative space-y-6 bg-blue-300 p-5 rounded-3xl">
+    <section className="relative space-y-6 bg-blue-300 p-5 shadow-xl rounded-3xl">
 
       {/* Header + Actions */}
       <div className="flex items-center justify-between">
