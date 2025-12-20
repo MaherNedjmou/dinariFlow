@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Utensils,
   Shirt,
@@ -7,18 +9,15 @@ import {
   FileText,
   ShoppingBag,
   MoreHorizontal,
+  Trash2,
 } from "lucide-react";
+import { Category } from "@/app/types/wallet";
 
 interface CategoryCardProps {
-  category: {
-    id: string | number;
-    name: string;
-    spent: number;
-    expenses: any[];
-    limit?: number; // optional future budget
-  };
+  category: Category;
   onClick: () => void;
   isActive: boolean;
+  isManageMode?: boolean;
 }
 
 const iconMap = {
@@ -47,9 +46,13 @@ export default function CategoryCard({
   category,
   onClick,
   isActive,
+  isManageMode = false,
 }: CategoryCardProps) {
   const Icon =
     iconMap[category.name as keyof typeof iconMap] || MoreHorizontal;
+  
+  // Use custom color from category or fallback to predefined gradient
+  const hasCustomColor = category.color && !colorMap[category.name];
   const gradient = colorMap[category.name] ?? colorMap.Miscellaneous;
 
   const progress = category.limit
@@ -63,17 +66,36 @@ export default function CategoryCard({
         relative w-60 h-[150px] rounded-2xl overflow-hidden cursor-pointer
         transition-all duration-500 ease-out
         ${isActive ? "scale-105" : "scale-95 opacity-80 hover:opacity-100"}
+        ${isManageMode && isActive ? "ring-2 ring-red-500" : ""}
       `}
     >
-      {/* Gradient Background */}
-      <div className={`absolute inset-0 bg-linear-to-br ${gradient}`} />
+      {/* Background - Custom color or Gradient */}
+      {hasCustomColor ? (
+        <div 
+          className="absolute inset-0" 
+          style={{ 
+            background: `linear-gradient(135deg, ${category.color}dd 0%, ${category.color} 50%, ${category.color}cc 100%)` 
+          }} 
+        />
+      ) : (
+        <div className={`absolute inset-0 bg-linear-to-br ${gradient}`} />
+      )}
 
       {/* Glass Overlay */}
       <div className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
 
       {/* Glow */}
-      {isActive && (
+      {isActive && !isManageMode && (
         <div className="absolute -inset-1 bg-white/30 blur-xl opacity-40" />
+      )}
+
+      {/* Delete Mode Overlay */}
+      {isManageMode && isActive && (
+        <div className="absolute inset-0 bg-red-500/20 backdrop-blur-sm flex items-center justify-center z-10">
+          <div className="bg-white rounded-full p-4 shadow-lg">
+            <Trash2 className="w-8 h-8 text-red-600" />
+          </div>
+        </div>
       )}
 
       {/* Content */}
@@ -117,8 +139,15 @@ export default function CategoryCard({
       </div>
 
       {/* Active Pulse */}
-      {isActive && (
+      {isActive && !isManageMode && (
         <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-white rounded-full animate-pulse" />
+      )}
+
+      {/* Delete Indicator */}
+      {isManageMode && isActive && (
+        <div className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+          DELETE
+        </div>
       )}
     </div>
   );

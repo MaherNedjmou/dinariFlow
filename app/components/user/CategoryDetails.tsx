@@ -1,18 +1,24 @@
-import { useState, type ComponentType } from "react";
-import { Utensils, Shirt, Zap, Wifi, Car, FileText, ShoppingBag, MoreHorizontal, X, Plus } from "lucide-react";
+"use client";
 
-const CategoryDetails = ({
-  category,
-  onClose,
-}: {
-  category: {
-    name: string;
-    spent: number;
-    expenses: { description: string; date: string; amount: number }[];
-  };
-  onClose: () => void;
-}) => {
+import { useState, type ComponentType } from "react";
+import { Utensils, Shirt, Zap, Wifi, Car, FileText, ShoppingBag, MoreHorizontal, X, Plus, Trash2 } from "lucide-react";
+import { useWalletStore } from "@/app/store/wallet-store";
+
+const CategoryDetails = () => {
   const [showAddExpense, setShowAddExpense] = useState(false);
+  const [newExpense, setNewExpense] = useState({
+    description: "",
+    amount: "",
+    date: new Date().toISOString().split('T')[0],
+  });
+
+  // Get data and actions from Zustand store
+  const selectedCategory = useWalletStore((state) => state.selectedCategory);
+  const setSelectedCategory = useWalletStore((state) => state.setSelectedCategory);
+  const addExpense = useWalletStore((state) => state.addExpense);
+  const deleteExpense = useWalletStore((state) => state.deleteExpense);
+
+  if (!selectedCategory) return null;
 
   const iconMap: Record<string, ComponentType<any>> = {
     Food: Utensils,
@@ -25,7 +31,35 @@ const CategoryDetails = ({
     Miscellaneous: MoreHorizontal,
   };
 
-  const Icon = iconMap[category.name] || MoreHorizontal;
+  const Icon = iconMap[selectedCategory.name] || MoreHorizontal;
+
+  const handleAddExpense = () => {
+    if (newExpense.description.trim() && newExpense.amount) {
+      addExpense(selectedCategory.id, {
+        description: newExpense.description.trim(),
+        amount: parseFloat(newExpense.amount),
+        date: newExpense.date,
+      });
+      
+      // Reset form
+      setNewExpense({
+        description: "",
+        amount: "",
+        date: new Date().toISOString().split('T')[0],
+      });
+      setShowAddExpense(false);
+    }
+  };
+
+  const handleDeleteExpense = (expenseId: number) => {
+    if (confirm("Are you sure you want to delete this expense?")) {
+      deleteExpense(selectedCategory.id, expenseId);
+    }
+  };
+
+  const handleClose = () => {
+    setSelectedCategory(null);
+  };
 
   return (
     <div className="relative bg-blue-300 rounded-3xl shadow-xl p-8 animate-slideUp">
@@ -36,12 +70,12 @@ const CategoryDetails = ({
             <Icon className="w-8 h-8 text-primary" />
           </div>
           <div>
-            <h2 className="text-3xl font-bold text-foreground">{category.name}</h2>
+            <h2 className="text-3xl font-bold text-foreground">{selectedCategory.name}</h2>
             <p className="text-foreground/60">Expenses breakdown</p>
           </div>
         </div>
         <button
-          onClick={onClose}
+          onClick={handleClose}
           className="w-10 h-10 rounded-xl bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center transition"
         >
           <X className="w-5 h-5 text-foreground" />
@@ -52,14 +86,16 @@ const CategoryDetails = ({
       <div className="bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl p-6 mb-6">
         <p className="text-foreground/60 text-sm mb-2">Total Spent</p>
         <p className="text-4xl font-bold text-foreground">
-          {category.spent.toLocaleString()} <span className="text-xl text-foreground/60">DZD</span>
+          {selectedCategory.spent.toLocaleString()} <span className="text-xl text-foreground/60">DZD</span>
         </p>
       </div>
 
       {/* Expenses List */}
       <div className="space-y-3 mb-6">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-foreground">Recent Transactions</h3>
+          <h3 className="font-semibold text-foreground">
+            Recent Transactions ({selectedCategory.expenses.length})
+          </h3>
           <button
             onClick={() => setShowAddExpense(true)}
             className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl hover:bg-primary/90 transition text-sm"
@@ -70,19 +106,36 @@ const CategoryDetails = ({
         </div>
 
         <div className="space-y-2 max-h-64 overflow-y-auto">
-          {category.expenses.map((expense, idx) => (
-            <div
-              key={idx}
-              className="flex items-center justify-between p-4 bg-foreground/10 rounded-xl hover:bg-foreground/15 transition animate-fadeIn"
-              style={{ animationDelay: `${idx * 0.05}s` }}
-            >
-              <div>
-                <p className="font-medium text-foreground">{expense.description}</p>
-                <p className="text-xs text-foreground/50">{expense.date}</p>
-              </div>
-              <p className="text-lg font-bold text-foreground">{expense.amount.toLocaleString()} DZD</p>
+          {selectedCategory.expenses.length === 0 ? (
+            <div className="text-center py-12 text-foreground/50">
+              <p>No expenses yet</p>
+              <p className="text-sm mt-2">Click "Add Expense" to get started</p>
             </div>
-          ))}
+          ) : (
+            selectedCategory.expenses.map((expense, idx) => (
+              <div
+                key={expense.id}
+                className="flex items-center justify-between p-4 bg-foreground/10 rounded-xl hover:bg-foreground/15 transition animate-fadeIn group"
+                style={{ animationDelay: `${idx * 0.05}s` }}
+              >
+                <div className="flex-1">
+                  <p className="font-medium text-foreground">{expense.description}</p>
+                  <p className="text-xs text-foreground/50">{expense.date}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <p className="text-lg font-bold text-foreground">
+                    {expense.amount.toLocaleString()} DZD
+                  </p>
+                  <button
+                    onClick={() => handleDeleteExpense(expense.id)}
+                    className="opacity-0 group-hover:opacity-100 transition p-2 hover:bg-red-100 rounded-lg text-red-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
 
@@ -109,18 +162,28 @@ const CategoryDetails = ({
               <input
                 type="text"
                 placeholder="Description"
+                value={newExpense.description}
+                onChange={(e) => setNewExpense({ ...newExpense, description: e.target.value })}
                 className="w-full px-4 py-3 border border-foreground/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <input
                 type="number"
                 placeholder="Amount (DZD)"
+                value={newExpense.amount}
+                onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })}
                 className="w-full px-4 py-3 border border-foreground/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <input
                 type="date"
+                value={newExpense.date}
+                onChange={(e) => setNewExpense({ ...newExpense, date: e.target.value })}
                 className="w-full px-4 py-3 border border-foreground/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
               />
-              <button className="w-full bg-primary text-white py-3 rounded-xl hover:bg-primary/90 transition font-semibold">
+              <button 
+                onClick={handleAddExpense}
+                disabled={!newExpense.description.trim() || !newExpense.amount}
+                className="w-full bg-primary text-white py-3 rounded-xl hover:bg-primary/90 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 Add Expense
               </button>
             </div>

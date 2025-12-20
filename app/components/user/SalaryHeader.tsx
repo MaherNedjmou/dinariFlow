@@ -1,57 +1,104 @@
-import { Edit2, TrendingUp, TrendingDown, AlertCircle } from "lucide-react";
+"use client";
 
-interface SalaryHeaderProps {
-  salary?: number;
-  totalExpenses?: number;
-  onEditSalary: () => void;
-}
+import { useState } from "react";
+import { Edit2, TrendingUp, TrendingDown, AlertCircle, Check, X } from "lucide-react";
+import { useWalletStore, selectTotalSpent } from "@/app/store/wallet-store";
 
-const SalaryHeader = ({ 
-  salary = 50000, 
-  totalExpenses = 1000,
-  onEditSalary 
-}: SalaryHeaderProps) => {
+const SalaryHeader = () => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [tempSalary, setTempSalary] = useState("");
+
+  // Get data from Zustand store
+  const salary = useWalletStore((state) => state.salary);
+  const setSalary = useWalletStore((state) => state.setSalary);
+  const totalExpenses = useWalletStore(selectTotalSpent);
+
   const remaining = salary - totalExpenses;
   const percentageSpent = (totalExpenses / salary) * 100;
   const isOverBudget = remaining < 0;
   const isWarning = percentageSpent > 80 && !isOverBudget;
-  
+
+  const handleEdit = () => {
+    setTempSalary(salary.toString());
+    setIsEditing(true);
+  };
+
+  const handleSave = () => {
+    const newSalary = parseFloat(tempSalary);
+    if (!isNaN(newSalary) && newSalary >= 0) {
+      setSalary(newSalary);
+      setIsEditing(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    setTempSalary("");
+  };
+
   return (
     <div className="relative w-full overflow-hidden bg-blue-300 rounded-3xl shadow-xl p-8 md:p-12 mb-8">
-
       <div className="relative">
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
-
-          <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-2">
-            {salary.toLocaleString()} <span className="text-3xl md:text-5xl text-foreground/60">DZD</span>
-          </h1>
+          {isEditing ? (
+            <div className="flex items-center gap-3">
+              <input
+                type="number"
+                value={tempSalary}
+                onChange={(e) => setTempSalary(e.target.value)}
+                className="text-5xl md:text-7xl font-bold text-foreground bg-white/50 rounded-xl px-4 py-2 outline-none focus:ring-2 focus:ring-primary w-full max-w-md"
+                autoFocus
+              />
+              <span className="text-3xl md:text-5xl text-foreground/60">DZD</span>
+              <div className="flex gap-2 ml-4">
+                <button
+                  onClick={handleSave}
+                  className="p-3 bg-green-500 text-white rounded-xl hover:bg-green-600 transition"
+                >
+                  <Check className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={handleCancel}
+                  className="p-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-2">
+              {salary.toLocaleString()} <span className="text-3xl md:text-5xl text-foreground/60">DZD</span>
+            </h1>
+          )}
 
           {/* Status Badge */}
-          <div className={`px-4 py-2 rounded-xl flex items-center gap-2 ${
-            isOverBudget 
-              ? 'bg-red-100 text-red-600' 
-              : isWarning 
-              ? 'bg-yellow-100 text-yellow-600'
-              : 'bg-green-100 text-green-600'
-          }`}>
-            {isOverBudget ? (
-              <>
-                <AlertCircle className="w-4 h-4" />
-                <span className="text-sm font-semibold">Over Budget</span>
-              </>
-            ) : isWarning ? (
-              <>
-                <AlertCircle className="w-4 h-4" />
-                <span className="text-sm font-semibold">Warning</span>
-              </>
-            ) : (
-              <>
-                <TrendingUp className="w-4 h-4" />
-                <span className="text-sm font-semibold">On Track</span>
-              </>
-            )}
-          </div>
+          {!isEditing && (
+            <div className={`px-4 py-2 rounded-xl flex items-center gap-2 ${
+              isOverBudget 
+                ? 'bg-red-100 text-red-600' 
+                : isWarning 
+                ? 'bg-yellow-100 text-yellow-600'
+                : 'bg-green-100 text-green-600'
+            }`}>
+              {isOverBudget ? (
+                <>
+                  <AlertCircle className="w-4 h-4" />
+                  <span className="text-sm font-semibold">Over Budget</span>
+                </>
+              ) : isWarning ? (
+                <>
+                  <AlertCircle className="w-4 h-4" />
+                  <span className="text-sm font-semibold">Warning</span>
+                </>
+              ) : (
+                <>
+                  <TrendingUp className="w-4 h-4" />
+                  <span className="text-sm font-semibold">On Track</span>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Progress Bar */}
@@ -79,7 +126,7 @@ const SalaryHeader = ({
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           {/* Total Expenses */}
-          <div className="bg-linear-to-br from-blue-50 to-purple-50  backdrop-blur-sm rounded-2xl p-4">
+          <div className="bg-linear-to-br from-blue-50 to-purple-50 backdrop-blur-sm rounded-2xl p-4">
             <p className="text-foreground/60 text-xs mb-1">Total Expenses</p>
             <p className="text-2xl font-bold text-foreground">
               {totalExpenses.toLocaleString()} <span className="text-sm text-foreground/60">DZD</span>
@@ -90,7 +137,7 @@ const SalaryHeader = ({
           <div className={`rounded-2xl p-4 ${
             isOverBudget 
               ? 'bg-red-100/80' 
-              : 'bg-linear-to-br from-blue-50 to-purple-50  backdrop-blur-sm'
+              : 'bg-linear-to-br from-blue-50 to-purple-50 backdrop-blur-sm'
           }`}>
             <p className="text-foreground/60 text-xs mb-1 flex items-center gap-1">
               {isOverBudget ? (
@@ -111,15 +158,17 @@ const SalaryHeader = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center gap-4 text-sm text-foreground/60">
-          <button 
-            onClick={onEditSalary}
-            className="flex items-center gap-2 text-foreground hover:underline transition"
-          >
-            <Edit2 className="w-4 h-4" />
-            Edit salary
-          </button>
-        </div>
+        {!isEditing && (
+          <div className="flex items-center gap-4 text-sm text-foreground/60">
+            <button 
+              onClick={handleEdit}
+              className="flex items-center gap-2 text-foreground hover:underline transition"
+            >
+              <Edit2 className="w-4 h-4" />
+              Edit salary
+            </button>
+          </div>
+        )}
 
         {/* Warning Message */}
         {isOverBudget && (
