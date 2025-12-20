@@ -26,97 +26,58 @@ const initialCategories: Category[] = [
   {
     id: 1,
     name: "Food",
-    spent: 12500,
+    spent: 0,
     color: "#FF6B6B",
-    expenses: [
-      { id: 1, description: "Restaurant lunch", amount: 1500, date: "2024-12-10" },
-      { id: 2, description: "Grocery shopping", amount: 4500, date: "2024-12-08" },
-      { id: 3, description: "Coffee shop", amount: 800, date: "2024-12-05" },
-      { id: 4, description: "Fast food", amount: 1200, date: "2024-12-03" },
-      { id: 5, description: "Bakery", amount: 1500, date: "2024-12-01" },
-    ],
+    expenses: [],
   },
   {
     id: 2,
     name: "Clothes",
-    spent: 8000,
+    spent: 0,
     color: "#4ECDC4",
-    expenses: [
-      { id: 6, description: "Winter jacket", amount: 5000, date: "2024-12-09" },
-      { id: 7, description: "Shoes", amount: 3000, date: "2024-12-02" },
-    ],
+    expenses: [],
   },
   {
     id: 3,
-    name: "Electricity",
-    spent: 3500,
+    name: "Electricity & Gas Bills",
+    spent: 0,
     color: "#FFD93D",
-    expenses: [
-      { id: 8, description: "Monthly bill", amount: 3500, date: "2024-12-01" },
-    ],
+    expenses: [],
   },
   {
     id: 4,
-    name: "Phone & Internet",
-    spent: 2500,
+    name: "Water Bills",
+    spent: 0,
     color: "#95E1D3",
-    expenses: [
-      { id: 9, description: "Internet subscription", amount: 1500, date: "2024-12-01" },
-      { id: 10, description: "Phone credit", amount: 1000, date: "2024-12-05" },
-    ],
+    expenses: [],
   },
   {
     id: 5,
-    name: "Transport",
-    spent: 4200,
+    name: "Phone & Internet",
+    spent: 0,
     color: "#A8E6CF",
     expenses: [
-      { id: 11, description: "Gas", amount: 3000, date: "2024-12-07" },
-      { id: 12, description: "Taxi", amount: 1200, date: "2024-12-04" },
     ],
   },
   {
     id: 6,
-    name: "Bills",
-    spent: 6000,
+    name: "Transport",
+    spent: 0,
     color: "#FFB6B9",
-    expenses: [
-      { id: 13, description: "Water bill", amount: 2000, date: "2024-12-01" },
-      { id: 14, description: "Insurance", amount: 4000, date: "2024-12-01" },
-    ],
-  },
-  {
-    id: 7,
-    name: "Shopping",
-    spent: 5500,
-    color: "#C7CEEA",
-    expenses: [
-      { id: 15, description: "Electronics", amount: 3500, date: "2024-12-06" },
-      { id: 16, description: "Books", amount: 2000, date: "2024-12-03" },
-    ],
-  },
-  {
-    id: 8,
-    name: "Miscellaneous",
-    spent: 3800,
-    color: "#FFDAC1",
-    expenses: [
-      { id: 17, description: "Gift", amount: 2500, date: "2024-12-08" },
-      { id: 18, description: "Other", amount: 1300, date: "2024-12-02" },
-    ],
+    expenses: [],
   },
 ];
 
 const initialGoals: Goal = {
-  objective: 'Complete project proposal',
-  budget: 5000,
-  deadline: 'Dec 31, 2025',
+  objective: '',
+  budget: 0,
+  deadline: '',
 };
 
 export const useWalletStore = create<WalletState>()(
   persist(
     (set, get) => ({
-      salary: 50000,
+      salary: 0,
       categories: initialCategories,
       selectedCategory: null,
       goals: initialGoals,
