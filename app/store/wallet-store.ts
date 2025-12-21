@@ -42,7 +42,7 @@ const initialCategories: Category[] = [
     id: 3,
     name: "Electricity & Gas Bills",
     spent: 0,
-    color: "#FFD93D",
+    color: "#FFD93F",
     expenses: [],
   },
   {

@@ -6,8 +6,6 @@ import {
   Zap,
   Wifi,
   Car,
-  FileText,
-  ShoppingBag,
   MoreHorizontal,
   Trash2,
 } from "lucide-react";
@@ -23,23 +21,18 @@ interface CategoryCardProps {
 const iconMap = {
   Food: Utensils,
   Clothes: Shirt,
-  Electricity: Zap,
+  "Electricity & Gas Bills": Zap,
   "Phone & Internet": Wifi,
   Transport: Car,
-  Bills: FileText,
-  Shopping: ShoppingBag,
-  Miscellaneous: MoreHorizontal,
 };
 
 const colorMap: Record<string, string> = {
   Food: "from-blue-400 via-blue-500 to-blue-600",
   Clothes: "from-red-400 via-red-500 to-red-600",
-  Electricity: "from-yellow-400 via-yellow-500 to-yellow-600",
-  "Phone & Internet": "from-purple-400 via-purple-500 to-purple-600",
+  'Electricity & Gas Bills': "from-yellow-400 via-yellow-500 to-yellow-600",
+  'Water Bills': "from-blue-400 via-blue-500 to-blue-600",
+  'Phone & Internet': "from-indigo-400 via-indigo-500 to-indigo-600",
   Transport: "from-green-400 via-green-500 to-green-600",
-  Bills: "from-orange-400 via-orange-500 to-orange-600",
-  Shopping: "from-pink-400 via-pink-500 to-pink-600",
-  Miscellaneous: "from-gray-400 via-gray-500 to-gray-600",
 };
 
 export default function CategoryCard({
