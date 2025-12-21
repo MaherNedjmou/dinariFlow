@@ -6,6 +6,7 @@ import {
   Zap,
   Wifi,
   Car,
+  Waves,
   MoreHorizontal,
   Trash2,
 } from "lucide-react";
@@ -22,6 +23,7 @@ const iconMap = {
   Food: Utensils,
   Clothes: Shirt,
   "Electricity & Gas Bills": Zap,
+  "Water Bills": Waves,
   "Phone & Internet": Wifi,
   Transport: Car,
 };
