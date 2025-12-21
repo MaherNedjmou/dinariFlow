@@ -140,7 +140,7 @@ export default function LoginPage() {
             <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl text-xs md:text-sm">
               <p className="font-medium mb-1">Test Account:</p>
               <p>Email: user@gmail.com</p>
-              <p>Password: password123</p>
+              <p>Password: 1234</p>
             </div>
             
           </div>
