@@ -1,4 +1,5 @@
-// src/store/wallet-store.ts
+'use client';
+
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Category, Expense, Goal } from '@/app/types/wallet';
