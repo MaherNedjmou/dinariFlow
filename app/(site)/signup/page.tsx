@@ -14,19 +14,19 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-linear-to-br from-blue-100 via-purple-50 to-blue-200 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-linear-to-br from-green-100 via-purple-50 to-green-200 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
       
       {/* Decorative Blobs */}
-      <div className="absolute -top-20 -left-20 w-64 h-64 bg-blue-300/30 rounded-full blur-3xl"></div>
+      <div className="absolute -top-20 -left-20 w-64 h-64 bg-green-300/30 rounded-full blur-3xl"></div>
       <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl"></div>
 
       <div className="w-full max-w-5xl bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">
         
         {/* LEFT SIDE - Branding */}
-        <div className="relative bg-linear-to-bl from-blue-50 via-blue-100 to-purple-50 p-6 md:p-10 lg:p-12 flex flex-col justify-center overflow-hidden">
+        <div className="relative bg-linear-to-bl from-green-50 via-green-100 to-purple-50 p-6 md:p-10 lg:p-12 flex flex-col justify-center overflow-hidden">
 
           {/* Soft Blobs */}
-          <div className="absolute top-0 right-0 w-40 h-40 bg-blue-300/20 rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 w-40 h-40 bg-green-300/20 rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 left-0 w-56 h-56 bg-purple-300/20 rounded-full blur-3xl"></div>
 
           <div className="relative z-10 space-y-6 md:space-y-8 lg:space-y-10">

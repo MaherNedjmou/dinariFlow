@@ -55,7 +55,7 @@ const WalletSection: React.FC = () => {
 
   if (categories.length === 0) {
     return (
-      <section className="relative space-y-6 bg-blue-300 p-5 shadow-xl rounded-3xl">
+      <section className="relative space-y-6 bg-green-300 p-5 shadow-xl rounded-3xl">
         <div className="text-center py-12">
           <p className="text-foreground/60 mb-4">No categories yet</p>
           <button
@@ -117,7 +117,7 @@ const WalletSection: React.FC = () => {
   }
 
   return (
-    <section className="relative space-y-6 bg-blue-300 p-5 shadow-xl rounded-3xl">
+    <section className="relative space-y-6 bg-green-300 p-5 shadow-xl rounded-3xl">
 
       {/* Header + Actions */}
       <div className="flex items-center justify-between">

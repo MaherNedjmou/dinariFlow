@@ -37,7 +37,7 @@ const SalaryHeader = () => {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-blue-300 rounded-3xl shadow-xl p-8 md:p-12 mb-8">
+    <div className="relative w-full overflow-hidden bg-green-300 rounded-3xl shadow-xl p-8 md:p-12 mb-8">
       <div className="relative">
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
@@ -126,7 +126,7 @@ const SalaryHeader = () => {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           {/* Total Expenses */}
-          <div className="bg-linear-to-br from-blue-50 to-purple-50 backdrop-blur-sm rounded-2xl p-4">
+          <div className="bg-linear-to-br from-green-50 to-purple-50 backdrop-blur-sm rounded-2xl p-4">
             <p className="text-foreground/60 text-xs mb-1">Total Expenses</p>
             <p className="text-2xl font-bold text-foreground">
               {totalExpenses.toLocaleString()} <span className="text-sm text-foreground/60">DZD</span>
@@ -137,7 +137,7 @@ const SalaryHeader = () => {
           <div className={`rounded-2xl p-4 ${
             isOverBudget 
               ? 'bg-red-100/80' 
-              : 'bg-linear-to-br from-blue-50 to-purple-50 backdrop-blur-sm'
+              : 'bg-linear-to-br from-green-50 to-purple-50 backdrop-blur-sm'
           }`}>
             <p className="text-foreground/60 text-xs mb-1 flex items-center gap-1">
               {isOverBudget ? (

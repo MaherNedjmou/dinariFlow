@@ -62,7 +62,7 @@ const CategoryDetails = () => {
   };
 
   return (
-    <div className="relative bg-blue-300 rounded-3xl shadow-xl p-8 animate-slideUp">
+    <div className="relative bg-green-300 rounded-3xl shadow-xl p-8 animate-slideUp">
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-4">
@@ -83,7 +83,7 @@ const CategoryDetails = () => {
       </div>
 
       {/* Total Spent */}
-      <div className="bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl p-6 mb-6">
+      <div className="bg-linear-to-br from-green-50 to-purple-50 rounded-2xl p-6 mb-6">
         <p className="text-foreground/60 text-sm mb-2">Total Spent</p>
         <p className="text-4xl font-bold text-foreground">
           {selectedCategory.spent.toLocaleString()} <span className="text-xl text-foreground/60">DZD</span>

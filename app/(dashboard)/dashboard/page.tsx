@@ -42,7 +42,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen p-6 bg-linear-to-br from-blue-50 to-purple-50">
+    <div className="min-h-screen p-6 bg-linear-to-br from-green-50 to-purple-50">
       {/* Header */}
       <div className="flex items-center justify-between">
         {/* Logo Section */}
@@ -64,7 +64,7 @@ export default function Dashboard() {
           {userMenuOpen && (
             <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
               {/* User Info Section */}
-              <div className="px-4 py-3 bg-linear-to-r from-blue-50 to-purple-50 border-b border-gray-200">
+              <div className="px-4 py-3 bg-linear-to-r from-green-50 to-purple-50 border-b border-gray-200">
                 <div className="flex flex-col gap-3">
                     <p className="text-sm font-medium text-gray-900 truncate">
                       Signed in as

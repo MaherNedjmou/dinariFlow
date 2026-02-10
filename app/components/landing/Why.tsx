@@ -16,7 +16,7 @@ export default function WhyChooseUs() {
               <Star className="w-5 h-5 text-white fill-white" />
             </div>
             <span className="text-foreground/70 font-medium tracking-wide uppercase text-sm">
-              Why Choose Massroufi
+              Why Choose DinariFlow
             </span>
           </div>
 
@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
 
           {/* Description */}
           <p className="text-lg text-foreground/75 max-w-xl leading-relaxed">
-            Massroufi helps you understand where your money goes. 
+            DinariFlow helps you understand where your money goes. 
             Track expenses effortlessly, get spending insights, and improve 
             your financial habits with a clean, simple, and intuitive experience.
           </p>
@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
             {/* Image */}
             <Image 
               src={why_pic} 
-              alt="About Massroufi" 
+              alt="About DinariFlow" 
               className="w-full h-full object-cover" 
             />
 

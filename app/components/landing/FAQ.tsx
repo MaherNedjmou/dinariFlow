@@ -8,29 +8,29 @@ export default function FAQ() {
 
 const faqs = [
   {
-    question: "What is Massroufi and how does it work?",
+    question: "What is DinariFlow and how does it work?",
     answer:
-      "Massroufi is a personal finance app that helps you track your daily expenses, manage your income, organize your debts, and understand where your money goes. You simply add your transactions, and the app automatically categorizes them and generates insights."
+      "DinariFlow is a personal finance app that helps you track your daily expenses, manage your income, organize your debts, and understand where your money goes. You simply add your transactions, and the app automatically categorizes them and generates insights."
   },
   {
-    question: "Is Massroufi free to use?",
+    question: "Is DinariFlow free to use?",
     answer:
-      "Yes! Massroufi offers a completely free version with all essential features including expense tracking, budget management, and history logs. Additional advanced features may be introduced later, but the core experience will always stay free."
+      "Yes! DinariFlow offers a completely free version with all essential features including expense tracking, budget management, and history logs. Additional advanced features may be introduced later, but the core experience will always stay free."
   },
   {
-    question: "How does Massroufi keep my information secure?",
+    question: "How does DinariFlow keep my information secure?",
     answer:
-      "Your data stays on your device and is never shared with third parties. Massroufi uses local storage encryption, modern security practices, and optional biometric authentication to ensure your financial information stays private and safe."
+      "Your data stays on your device and is never shared with third parties. DinariFlow uses local storage encryption, modern security practices, and optional biometric authentication to ensure your financial information stays private and safe."
   },
   {
     question: "Can I categorize my expenses?",
     answer:
-      "Yes. Massroufi automatically categorizes common expenses such as food, transport, bills, shopping, and more. You can also create custom categories to organize your money your own way."
+      "Yes. DinariFlow automatically categorizes common expenses such as food, transport, bills, shopping, and more. You can also create custom categories to organize your money your own way."
   },
   {
-    question: "Will Massroufi help me save money?",
+    question: "Will DinariFlow help me save money?",
     answer:
-      "Yes! Massroufi gives you visual insights, daily reminders, and monthly summaries to help you understand your spending patterns. You can also set savings goals and track your progress."
+      "Yes! DinariFlow gives you visual insights, daily reminders, and monthly summaries to help you understand your spending patterns. You can also set savings goals and track your progress."
   }
 ];
 
@@ -40,7 +40,7 @@ const faqs = [
   };
 
   return (
-    <section className="w-full bg-linear-to-t from-blue-100 to-purple-50  py-24 overflow-hidden">
+    <section className="w-full bg-linear-to-t from-green-100 to-purple-50  py-24 overflow-hidden">
       <div className="container mx-auto px-6 max-w-4xl">
 
         {/* HEADER - CENTERED */}

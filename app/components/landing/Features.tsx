@@ -24,7 +24,7 @@ export default function FeaturesSection() {
       icon: <TrendingUp className="w-8 h-8" />,
       title: "Salary & Balance System",
       description:
-        "Add your monthly salary and let Massroufi automatically calculate remaining balance and spending limits.",
+        "Add your monthly salary and let DinariFlow automatically calculate remaining balance and spending limits.",
     },
   ];
 
@@ -54,7 +54,7 @@ export default function FeaturesSection() {
               {/* Title */}
               <h2 className="text-5xl font-semibold text-white leading-tight">
                 Manage Your Money Smarter<br />
-                With <span className="text-primary">Massroufi</span>
+                With <span className="text-primary">DinariFlow</span>
               </h2>
             </div>
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section className="w-full bg-linear-to-b from-blue-100 to-purple-50 py-24 overflow-hidden">
+    <section className="w-full bg-linear-to-b from-green-100 to-purple-50 py-24 overflow-hidden">
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
 
         {/* LEFT SIDE — TEXT */}
@@ -17,12 +17,12 @@ export default function HeroSection() {
           <h1 className="text-5xl font-medium leading-tight text-foreground">
             Track Your Expenses Effortlessly<br />
             with <span className="bg-linear-to-r from-primary to-secondary text-transparent bg-clip-text">
-              Massroufi
+              DinariFlow
             </span>
           </h1>
 
           <p className="text-lg text-foreground/80 max-w-lg">
-            Massroufi helps you take control of your daily spending with clear insights,
+            DinariFlow helps you take control of your daily spending with clear insights,
             automated tracking, and a clean dashboard, all designed for simplicity and ease.
           </p>
 

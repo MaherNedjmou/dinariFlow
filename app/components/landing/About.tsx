@@ -18,7 +18,7 @@ export default function About() {
             {/* Image */}
             <Image 
               src={about_pic} 
-              alt="About Massroufi" 
+              alt="About DinariFlow" 
               className="w-full h-full object-cover" 
             />
 
@@ -40,19 +40,19 @@ export default function About() {
               <CircleAlert className="w-5 h-5 fill-white" />
             </div>
             <span className="text-foreground/70 font-medium tracking-wide uppercase text-sm">
-              About Massroufi
+              About DinariFlow
             </span>
           </div>
 
           {/* Main Title */}
           <h2 className="text-5xl font-semibold leading-tight text-foreground">
             Take Control of Your Money<br />
-            With <span className="text-primary">Massroufi</span>
+            With <span className="text-primary">DinariFlow</span>
           </h2>
 
           {/* Description */}
           <p className="text-lg text-foreground/75 max-w-xl leading-relaxed">
-            Massroufi is your personal finance assistant, helping you track expenses,
+            DinariFlow is your personal finance assistant, helping you track expenses,
             follow your income, understand your spending patterns, and stay in control.
             Built for simplicity, clarity, and everyday use.
           </p>

@@ -27,7 +27,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-linear-to-br from-blue-100 via-purple-50 to-blue-200 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-linear-to-br from-green-100 via-purple-50 to-green-200 flex items-center justify-center p-4 md:p-6 relative overflow-hidden">
 
       <div className="w-full max-w-5xl bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">
 
@@ -38,7 +38,7 @@ export default function LoginPage() {
             {/* Header */}
             <div className="space-y-1 md:space-y-2">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">Sign In</h2>
-              <p className="text-sm md:text-base text-foreground/60">Log in to continue to Massroufi</p>
+              <p className="text-sm md:text-base text-foreground/60">Log in to continue to DinariFlow</p>
             </div>
 
             {/* Login Form */}
@@ -122,7 +122,7 @@ export default function LoginPage() {
         </div>
         
         {/* RIGHT SIDE - Branding */}
-        <div className="relative bg-linear-to-br from-blue-50 via-blue-100 to-purple-50 p-6 md:p-10 lg:p-12 flex flex-col justify-center overflow-hidden">
+        <div className="relative bg-linear-to-br from-green-50 via-green-100 to-purple-50 p-6 md:p-10 lg:p-12 flex flex-col justify-center overflow-hidden">
 
           <div className="relative z-10 space-y-6 md:space-y-8 lg:space-y-10">
 
@@ -137,7 +137,7 @@ export default function LoginPage() {
             </p>
 
             {/* Test Account Info */}
-            <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl text-xs md:text-sm">
+            <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl text-xs md:text-sm">
               <p className="font-medium mb-1">Test Account:</p>
               <p>Email: user@gmail.com</p>
               <p>Password: 1234</p>

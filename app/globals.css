@@ -2,22 +2,22 @@
 
 :root {
   /* Primary brand colors from the logo */
-  --color-primary: #18A7B5;     /* Teal wallet highlight */
-  --color-secondary: #005E7A;   /* Deep teal outline */
+  --color-primary: #006E4A;     /* Teal wallet highlight */
+  --color-secondary: #009B72;   /* Deep teal outline */
 
   /* Accent (coin color) */
-  --color-accent: #F4B400;      /* Yellow coins */
+  --color-accent: #69C997;      /* Yellow coins */
 
   /* Neutral / Text */
-  --color-foreground: #123A55;  /* Dark navy text */
-  --color-background: #FFFDF9;  /* Soft cream background */
+  --color-foreground: #1F2937;  /* Dark navy text */
+  --color-background: #F7FBF8;  /* Soft cream background */
   --color-card: #FFFFFF;        /* Clean white cards */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #FFFDF9;  /* Deep navy */
-    --color-foreground: #123A55;  /* Light text */
+    --color-background: #F7FBF8;  /* Deep navy */
+    --color-foreground: #1F2937;  /* Light text */
     --color-card: #112730;        /* Dark cards */
   }
 }
