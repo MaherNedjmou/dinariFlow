@@ -21,13 +21,7 @@ export default function About() {
               alt="About DinariFlow" 
               className="w-full h-full object-cover" 
             />
-
-            {/* Play Button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <button className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition">
-                <Play className="w-6 h-6 text-primary fill-primary ml-1" />
-              </button>
-            </div>
+            
           </div>
         </div>
 
