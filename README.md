@@ -4,18 +4,12 @@
   <img src="public/logo_name.png" alt="DinariFlow" width="260" />
 </p>
 
-<p align="center">
-  **Track Your Expenses Effortlessly with DinariFlow**
-</p>
+<h2 align="center">
+  Track Your Expenses Effortlessly with DinariFlow
+</h2>
 
 <p align="center">
   A simple personal finance dashboard to organize everyday spending, monitor your budget, and build better financial habits.
-</p>
-
-<p align="center">
-  <a href="https://dinariflow.vercel.app">Live Demo</a>
-  ·
-  <a href="https://github.com/MaherNedjmou/dinariFlow">GitHub Repository</a>
 </p>
 
 ---
@@ -53,20 +47,6 @@ Designed with simplicity in mind, DinariFlow focuses on making personal expense 
 - Wallet information is managed with Zustand.
 - The wallet store uses Zustand Persist with browser storage, so saved wallet state can remain available between visits on the same browser.
 
-## Screenshots & Visuals
-
-The repository includes the visual assets used by the landing page:
-
-<p align="center">
-  <img src="public/hero_pic.png" alt="DinariFlow hero illustration" width="80%" />
-</p>
-
-<p align="center">
-  <img src="public/about_pic.png" alt="About DinariFlow illustration" width="42%" />
-  <img src="public/why_pic.png" alt="Why choose DinariFlow illustration" width="42%" />
-</p>
-
-> These are the website's illustration assets. Add actual application screenshots here when available to show the landing page and finance dashboard.
 
 ## Tech Stack
 
